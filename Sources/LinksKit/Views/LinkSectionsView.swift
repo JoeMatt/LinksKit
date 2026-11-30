@@ -16,6 +16,14 @@ struct LinkSectionsView: View {
                   }
 
                case .menu(let menu):
+                  #if os(watchOS)
+                  NavigationLink {
+                     List { LinkSectionsView(linkSections: menu.linkSections) }
+                        .navigationTitle(menu.title)
+                  } label: {
+                     Label(menu.title, systemImage: menu.systemImage)
+                  }
+                  #else
                   Menu {
                      LinkSectionsView(linkSections: menu.linkSections)
                   } label: {
@@ -27,6 +35,7 @@ struct LinkSectionsView: View {
                   #if os(visionOS)
                   .padding(-20)
                   .buttonStyle(.plain)
+                  #endif
                   #endif
                }
             }
