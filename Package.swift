@@ -2,7 +2,7 @@
 import Foundation
 import PackageDescription
 
-let binaryRelease: (version: String, checksums: [String: String])? = nil
+let binaryRelease: (version: String, checksums: [String: String])? = ("1.2.2", ["LinksKit": "56e75c60b09a7748dcaed8ecf0eb6a227ac9d1784b16680edf37b818ec0ffcc4"])
 let environment = ProcessInfo.processInfo.environment
 let buildFromSource = binaryRelease == nil || environment["PV_BUILD_FROM_SOURCE"] != nil
 let libraryType: Product.Library.LibraryType? = environment["PV_XCFRAMEWORK_BUILD"] == nil ? nil : .dynamic
